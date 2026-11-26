@@ -1,0 +1,6 @@
+{
+  "name": "token-meter",
+  "description": "Token usage meter for Claude Code.",
+  "owner": { "name": "ericneal-code" },
+  "plugins": [{ "name": "token-meter", "source": "./" }]
+}
