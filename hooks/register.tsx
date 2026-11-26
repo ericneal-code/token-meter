@@ -463,10 +463,19 @@ export const register: Register = on => {
     ]
 
     const controls = (
-      // × above, the expand toggle (+, or − while open) below it.
+      // Three sizes: thin line, tiles, tiles with details. + always grows one
+      // step and − always shrinks one; each shows only where it can act.
       <Box key="controls" flexDirection="column" alignItems="center" paddingX="sm">
-        <Button key="minimize" plain dimColor label="×" onPress={() => update($, isMinimized, () => true)} />
-        <Button key="toggle" plain dimColor label={expanded ? '−' : '+'} onPress={() => update($, isExpanded, v => !v)} />
+        {expanded ? null : (
+          <Button key="grow" plain dimColor label="+" onPress={() => update($, isExpanded, () => true)} />
+        )}
+        <Button
+          key="shrink"
+          plain
+          dimColor
+          label="−"
+          onPress={() => (expanded ? update($, isExpanded, () => false) : update($, isMinimized, () => true))}
+        />
       </Box>
     )
 

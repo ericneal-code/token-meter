@@ -34,8 +34,8 @@ The meter appears in sessions started after you install it.
 
 ## Use
 
-- **×** (top right) shrinks the meter to just the bar. **+** brings it back.
-- **+** under the × opens more detail: input, output, cache reads and writes, requests, and the last turn. It turns into **−** to close it.
+- The meter has three sizes: just the bar, the tiles, and the tiles with more detail (input, output, cache reads and writes, requests, and the last turn).
+- **+** (top right) always makes it one step bigger and **−** one step smaller. At the smallest size only **+** shows; at the largest only **−**.
 - In the detail view:
   - **Bar shows** picks what the bar tracks: the 5-hour limit, the weekly limit or chat capacity.
   - **Thickness** sets the bar to thin, medium or thick.
