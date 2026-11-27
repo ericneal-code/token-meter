@@ -594,7 +594,7 @@ async function drawGauge($: any, e: any, mode: 'band' | 'pane') {
    * at its foot) so it stretches with the panel on every surface.
    */
   const verticalBar = () => (
-    <Box key="vbar" flexDirection="column" alignSelf="stretch" position="relative" paddingY="xs">
+    <Box key="vbar" flexDirection="column" position="relative" paddingY="xs">
       <Box
         flexGrow={1}
         flexDirection="column"
