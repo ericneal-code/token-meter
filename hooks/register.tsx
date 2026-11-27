@@ -19,7 +19,7 @@ const tick = atom({ plugin: 'token-meter', key: 'tick' } as const, 0)
 const PALETTES: Record<Exclude<BarOptions['palette'], 'custom'>, { name: string; colors: [string, string, string] }> = {
   traffic: { name: 'Traffic light', colors: ['#3FA46A', '#D97757', '#D64545'] },
   claude: { name: 'Claude', colors: ['#C96442', '#C96442', '#B5432E'] },
-  colorblind: { name: 'Colour-blind safe', colors: ['#3B7DD8', '#E69F00', '#C25B00'] },
+  colorblind: { name: 'Color-blind safe', colors: ['#3B7DD8', '#E69F00', '#C25B00'] },
   mono: { name: 'Monochrome', colors: ['#8A8A85', '#5F5E5A', '#2C2C2A'] },
 }
 
@@ -130,9 +130,9 @@ const resetIn = (iso: string | undefined, now: number): string => {
       : `resets in ${mins}m`
 }
 
-// ---- colour -----------------------------------------------------------------
+// ---- color -----------------------------------------------------------------
 
-/** The unused part of the bar: a grey that reads on light and dark grounds. */
+/** The unused part of the bar: a gray that reads on light and dark grounds. */
 const SVG_TRACK = 'rgba(128,128,128,0.22)'
 /** The rule between cells, and its height in pixels: about a label plus a value. */
 const SVG_RULE = 'rgba(128,128,128,0.45)'
@@ -148,7 +148,7 @@ const rgbToHsl = (rgb: number[]): [number | null, number, number] => {
   const max = Math.max(r, g, b)
   const min = Math.min(r, g, b)
   const l = (max + min) / 2
-  if (max === min) return [null, 0, l] // grey: no hue
+  if (max === min) return [null, 0, l] // gray: no hue
   const d = max - min
   const s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
   const h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4
@@ -163,9 +163,9 @@ const hslToRgb = (h: number, s: number, l: number) => {
 }
 
 /**
- * Blends two colours, `t` from 0 (all `a`) to 1 (all `b`), around the colour
+ * Blends two colors, `t` from 0 (all `a`) to 1 (all `b`), around the color
  * wheel the short way, so green to orange passes through yellow rather than
- * a muddy olive. A grey end takes the other end's hue.
+ * a muddy olive. A gray end takes the other end's hue.
  */
 const mix = (a: string, b: string, t: number): string => {
   const u = clamp(t, 0, 1)
@@ -181,8 +181,8 @@ const paletteColors = (o: BarOptions): [string, string, string] =>
   o.palette === 'custom' ? o.customColors : PALETTES[o.palette].colors
 
 /**
- * The bar's one colour for a percentage: the start colour up to `blendStart`,
- * blending to the middle colour halfway to 100%, then to the end colour.
+ * The bar's one color for a percentage: the start color up to `blendStart`,
+ * blending to the middle color halfway to 100%, then to the end color.
  */
 const blendColor = (pct: number, o: BarOptions): string => {
   const [start, middle, end] = paletteColors(o)
@@ -193,7 +193,7 @@ const blendColor = (pct: number, o: BarOptions): string => {
   return mix(middle, end, (pct - half) / (100 - half || 1))
 }
 
-/** A number's colour: plain until 70%, then the palette's middle, its end from 90%. */
+/** A number's color: plain until 70%, then the palette's middle, its end from 90%. */
 const alertColor = (pct: number | undefined, o: BarOptions) => {
   if (pct === undefined || pct < 70) return undefined
   const [, middle, end] = paletteColors(o)
@@ -259,7 +259,7 @@ async function drawGauge($: any, e: any, mode: 'band' | 'pane') {
       : `${barLabel}: ${amount(pct)}${m && m.contextTokens !== undefined ? ` · ${fmt(m.contextTokens)} of ${fmt(m.contextWindow)} tokens` : ''}${fallback}`
 
   /**
-   * One continuous bar across the width in one solid colour blended by how
+   * One continuous bar across the width in one solid color blended by how
    * much is used, the rest faint. It fills as usage grows, or with the fuel
    * gauge fill starts full and drains. On graphical surfaces it is a drawn
    * image whose title is the tooltip naming what it measures.
@@ -335,7 +335,7 @@ async function drawGauge($: any, e: any, mode: 'band' | 'pane') {
       </Box>
     ) : (
       // One drawn rule (two text glyphs of different sizes never line up),
-      // centred in an image wide enough that the surface keeps it.
+      // centered in an image wide enough that the surface keeps it.
       <Box key={key} flexShrink={0}>
         <Svg
           source={
@@ -530,7 +530,7 @@ async function drawGauge($: any, e: any, mode: 'band' | 'pane') {
         )}
         {choices(
           'pal',
-          'Colours',
+          'Colors',
           [...(Object.entries(PALETTES).map(([k, p]) => [k, p.name]) as [BarOptions['palette'], string][]), ['custom', 'Custom']],
           opts.palette,
           p => saveBar($, o => ({ ...o, palette: p })),
@@ -559,7 +559,7 @@ async function drawGauge($: any, e: any, mode: 'band' | 'pane') {
       </Box>
       <Box paddingX="sm" paddingBottom="xs">
         <Text size="caption" dimColor>
-          Speed is a 5-minute average. Cost is a local estimate, not your bill. Custom colours: /tokens colours #start
+          Speed is a 5-minute average. Cost is a local estimate, not your bill. Custom colors: /tokens colors #start
           #middle #end. Blend start: /tokens blend 50. Type /tokens to hide.
         </Text>
       </Box>
@@ -604,7 +604,7 @@ export const register: Register = on => {
     await update($, layout, () => savedLayout)
     await $.command.register({
       name: 'tokens',
-      description: 'Show or hide the token meter (/tokens reset, /tokens panel, /tokens colours, /tokens blend)',
+      description: 'Show or hide the token meter (/tokens reset, /tokens panel, /tokens colors, /tokens blend)',
     })
     if (saved.position === 'pane') void $.ui.open({ id: PANE_ID, title: PANE_TITLE })
     $.clock.every(60_000, () => {
@@ -675,13 +675,13 @@ export const register: Register = on => {
       await setPosition($, next2)
       return { text: next2 === 'pane' ? 'Token meter moved to a side panel.' : 'Token meter moved above the prompt.' }
     }
-    if (sub === 'colours' || sub === 'colors') {
+    if (sub === 'colors') {
       const picked = rest.slice(0, 3).map(c => (c.startsWith('#') ? c : `#${c}`))
       if (picked.length !== 3 || !picked.every(isHex)) {
-        return { text: 'Give three colours, start, middle and end: /tokens colours #3FA46A #D97757 #D64545' }
+        return { text: 'Give three colors, start, middle and end: /tokens colors #3FA46A #D97757 #D64545' }
       }
       await saveBar($, o => ({ ...o, palette: 'custom', customColors: picked as [string, string, string] }))
-      return { text: `Custom colours set: ${picked.join(', ')}.` }
+      return { text: `Custom colors set: ${picked.join(', ')}.` }
     }
     if (sub === 'blend') {
       const n = Number(rest[0])

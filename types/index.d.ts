@@ -30,9 +30,9 @@ export type BarOptions = {
   thickness: 'thin' | 'medium' | 'thick'
   /** A built-in palette, or `custom` for `customColors`. */
   palette: 'traffic' | 'claude' | 'colorblind' | 'mono' | 'custom'
-  /** Start, middle and end colours, `#rrggbb`, for the custom palette. */
+  /** Start, middle and end colors, `#rrggbb`, for the custom palette. */
   customColors: [string, string, string]
-  /** Where the bar leaves its start colour, in percent (0 to 90). */
+  /** Where the bar leaves its start color, in percent (0 to 90). */
   blendStart: number
   /** The band above the prompt, or a side panel. */
   position: 'band' | 'pane'

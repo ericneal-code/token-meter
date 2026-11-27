@@ -1,7 +1,7 @@
 {
   "name": "token-meter",
   "version": "1.2.0",
-  "description": "A compact meter above the Claude Code prompt: chat capacity, session tokens, speed, estimated cost, and your 5-hour and weekly limits with reset times, plus a colour-coded bar.",
+  "description": "A compact meter above the Claude Code prompt: chat capacity, session tokens, speed, estimated cost, and your 5-hour and weekly limits with reset times, plus a color-coded bar.",
   "author": { "name": "ericneal-code" },
   "homepage": "https://github.com/ericneal-code/token-meter",
   "repository": "https://github.com/ericneal-code/token-meter",

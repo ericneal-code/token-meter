@@ -8,7 +8,7 @@ A compact meter that sits above the Claude Code prompt box and shows, at a glanc
 - **Cost**: the session's estimated cost (a local estimate, not your bill)
 - **5-hour and weekly limits**: how much of your plan's limits you've used, and when each resets
 
-A coloured bar runs along the bottom of the meter. It's green up to 50%, then blends to orange by 75% and to red at 100%.
+A colored bar runs along the bottom of the meter. It's green up to 50%, then blends to orange by 75% and to red at 100%.
 
 It works in Claude Code: the desktop app's Code tab, the `claude` terminal app and VS Code. It doesn't appear in the regular Claude chat.
 
@@ -39,7 +39,7 @@ The meter appears in sessions started after you install it.
 - In the detail view:
   - **Bar shows** picks what the bar tracks: the 5-hour limit, the weekly limit or chat capacity.
   - **Thickness** sets the bar to thin, medium or thick.
-  - **Colours** picks a palette: Traffic light, Claude, Colour-blind safe, Monochrome or Custom. The bar blends smoothly from green through yellow to orange and red.
+  - **Colors** picks a palette: Traffic light, Claude, Color-blind safe, Monochrome or Custom. The bar blends smoothly from green through yellow to orange and red.
   - **Bar fills**: **Used** fills up as you use more; **Remaining** starts full and drains, like a fuel gauge.
   - **Position**: **Above prompt**, or **Side panel** to show the gauge in a panel beside the conversation. Closing the panel puts it back above the prompt.
   - **Arrange tiles** lets you reorder the top row. Click a tile to pick it up, then click **↓** where it should go. **Hide** removes a tile, **Reset** restores the default, and **Done** finishes.
@@ -47,7 +47,7 @@ The meter appears in sessions started after you install it.
   These choices are saved across sessions.
 - Point at the bar to see exactly what it measures (desktop app).
 - `/tokens` hides or shows the meter. `/tokens reset` clears the session counts. `/tokens panel` switches between the band and the side panel.
-- Custom colours: `/tokens colours #3FA46A #D97757 #D64545` (start, middle, end). Where the blend starts: `/tokens blend 50`.
+- Custom colors: `/tokens colors #3FA46A #D97757 #D64545` (start, middle, end). Where the blend starts: `/tokens blend 50`.
 
 You'll get a one-time notice when chat capacity or a usage limit passes 80%.
 
