@@ -52,6 +52,10 @@ You'll get a one-time notice when chat capacity or a usage limit passes 80%.
 - Session tokens and speed count from when the meter loads.
 - Cost is the estimate Claude Code itself keeps. It isn't a bill, and plan usage isn't charged per token.
 
+## Using Claude in the browser?
+
+The same gauge is available for claude.ai chats in Chrome and Firefox: [Usage Gauge for Claude](https://github.com/ericneal-code/usage-gauge-for-claude).
+
 ## Uninstall
 
 ```
