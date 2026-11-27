@@ -749,7 +749,13 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey || (await read($, isHidden))) return next(e)
-    if (parseBarOptions(await read($, barOptions)).position === 'pane') return next(e)
+    // In side-panel mode the band stays empty, but only while the panel is
+    // really on screen: if it was never placed, or another pane hides it, the
+    // gauge shows here instead so it never disappears.
+    if (parseBarOptions(await read($, barOptions)).position === 'pane') {
+      const ours = (await $.ui.panes()).find(p => p.id === PANE_ID)
+      if (ours && ours.isPlaced && ours.isShown) return next(e)
+    }
     return drawGauge($, e, 'band')
   })
 
