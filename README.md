@@ -39,10 +39,15 @@ The meter appears in sessions started after you install it.
 - In the detail view:
   - **Bar shows** picks what the bar tracks: the 5-hour limit, the weekly limit or chat capacity.
   - **Thickness** sets the bar to thin, medium or thick.
+  - **Colours** picks a palette: Traffic light, Claude, Colour-blind safe, Monochrome or Custom. The bar blends smoothly from green through yellow to orange and red.
+  - **Bar fills**: **Used** fills up as you use more; **Remaining** starts full and drains, like a fuel gauge.
+  - **Position**: **Above prompt**, or **Side panel** to show the gauge in a panel beside the conversation. Closing the panel puts it back above the prompt.
   - **Arrange tiles** lets you reorder the top row. Click a tile to pick it up, then click **↓** where it should go. **Hide** removes a tile, **Reset** restores the default, and **Done** finishes.
 
   These choices are saved across sessions.
-- `/tokens` hides or shows the meter. `/tokens reset` clears the session counts.
+- Point at the bar to see exactly what it measures (desktop app).
+- `/tokens` hides or shows the meter. `/tokens reset` clears the session counts. `/tokens panel` switches between the band and the side panel.
+- Custom colours: `/tokens colours #3FA46A #D97757 #D64545` (start, middle, end). Where the blend starts: `/tokens blend 50`.
 
 You'll get a one-time notice when chat capacity or a usage limit passes 80%.
 

@@ -21,10 +21,23 @@ export type Measure = {
 
 export type LastTurn = { tokens: number; output: number; seconds: number }
 
-/** What the bar tracks, and how thick it is drawn. Saved across sessions. */
+/**
+ * What the bar tracks and how it is drawn, and where the gauge sits.
+ * Saved across sessions.
+ */
 export type BarOptions = {
   source: 'five_hour' | 'seven_day' | 'context'
   thickness: 'thin' | 'medium' | 'thick'
+  /** A built-in palette, or `custom` for `customColors`. */
+  palette: 'traffic' | 'claude' | 'colorblind' | 'mono' | 'custom'
+  /** Start, middle and end colours, `#rrggbb`, for the custom palette. */
+  customColors: [string, string, string]
+  /** Where the bar leaves its start colour, in percent (0 to 90). */
+  blendStart: number
+  /** The band above the prompt, or a side panel. */
+  position: 'band' | 'pane'
+  /** `used` fills as usage grows; `remaining` starts full and drains, like a fuel gauge. */
+  fill: 'used' | 'remaining'
 }
 
 /** The main row's tile order and the tiles left out. Saved across sessions. */
