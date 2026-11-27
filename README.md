@@ -41,11 +41,11 @@ The meter appears in sessions started after you install it.
   - **Thickness** sets the bar to thin, medium or thick.
   - **Colors** picks a palette: Traffic light, Claude, Color-blind safe, Monochrome or Custom. The bar blends smoothly from green through yellow to orange and red.
   - **Bar fills**: **Used** fills up as you use more; **Remaining** starts full and drains, like a fuel gauge.
-  - **Position**: **Above prompt**, or **Side panel** to show the gauge in a panel beside the conversation. Closing the panel puts it back above the prompt.
+  - **Position**: **Above prompt**, or **Side panel** to show the gauge in a panel beside the conversation, with the tiles stacked and a vertical bar on the outer edge. Closing the panel puts it back above the prompt.
   - **Arrange tiles** lets you reorder the top row. Click a tile to pick it up, then click **↓** where it should go. **Hide** removes a tile, **Reset** restores the default, and **Done** finishes.
 
   These choices are saved across sessions.
-- Point at the bar to see exactly what it measures (desktop app).
+- Hover over the bar to see exactly what it measures (desktop app).
 - `/tokens` hides or shows the meter. `/tokens reset` clears the session counts. `/tokens panel` switches between the band and the side panel.
 - Custom colors: `/tokens colors #3FA46A #D97757 #D64545` (start, middle, end). Where the blend starts: `/tokens blend 50`.
 

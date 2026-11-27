@@ -200,7 +200,6 @@ const alertColor = (pct: number | undefined, o: BarOptions) => {
   return pct >= 90 ? end : middle
 }
 
-const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 const toMeasure = (context: SessionContextUsage, limits: SessionRateLimit[], cost?: SessionCost): Measure => ({
   contextTokens: context.tokens,
@@ -258,17 +257,38 @@ async function drawGauge($: any, e: any, mode: 'band' | 'pane') {
       ? `${barLabel}: not measured yet${fallback}`
       : `${barLabel}: ${amount(pct)}${m && m.contextTokens !== undefined ? ` · ${fmt(m.contextTokens)} of ${fmt(m.contextWindow)} tokens` : ''}${fallback}`
 
+  const usedShare = clamp(barPct ?? 0, 0, 100)
+  /** How much of the bar is filled: what is used, or with the fuel-gauge fill what is left. */
+  const fillShare = opts.fill === 'remaining' ? 100 - usedShare : usedShare
+  /** Its one color, blended by how much is used whichever way it fills. */
+  const fillColor = blendColor(usedShare, opts)
+
   /**
-   * One continuous bar across the width in one solid color blended by how
-   * much is used, the rest faint. It fills as usage grows, or with the fuel
-   * gauge fill starts full and drains. On graphical surfaces it is a drawn
-   * image whose title is the tooltip naming what it measures.
+   * The bar's tooltip: a small card naming what the bar measures, revealed
+   * while the pointer is over the bar's keyed Box (`side` puts it beside a
+   * vertical bar, toward the conversation, instead of above).
+   */
+  const tooltip = (side: boolean) => (
+    <Box
+      position="absolute"
+      {...(side ? { top: 0, right: 2 } : { top: -2, left: 0 })}
+      display="none"
+      hover={{ display: 'flex' }}
+      backgroundColor="text"
+      paddingX="sm"
+    >
+      <Text size="caption" color="inverseText" wrap="truncate-end">{barDetail}</Text>
+    </Box>
+  )
+
+  /**
+   * One continuous bar across the width in one solid color, the rest faint.
+   * On graphical surfaces it is a drawn image stretched to the full width;
+   * hovering it shows what it measures.
    */
   const capacityLine = (size: 'body' | 'heading') => {
-    const p = barPct ?? 0
-    const usedShare = clamp(p, 0, 100)
-    const share = opts.fill === 'remaining' ? 100 - usedShare : usedShare
-    const color = blendColor(usedShare, opts)
+    const share = fillShare
+    const color = fillColor
 
     if (e.surface !== 'terminal') {
       // Not `h`: that name is the JSX factory, and shadowing it breaks every element below.
@@ -278,11 +298,13 @@ async function drawGauge($: any, e: any, mode: 'band' | 'pane') {
       const used = share > 0 ? `<rect width="${share * 10}" height="${thickness}" rx="${r}" fill="${color}"/>` : ''
       const source =
         `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${thickness}" viewBox="0 0 1000 ${thickness}" preserveAspectRatio="none">` +
-        `<title>${escapeXml(barDetail)}</title>` +
         `<rect width="1000" height="${thickness}" rx="${r}" fill="${SVG_TRACK}"/>${used}</svg>`
       return (
-        <Box key={`line-${size}`} flexGrow={1} overflow="hidden">
-          <Svg source={source} height={thickness} alt={barDetail} isInteractive />
+        <Box key={`line-${size}`} flexGrow={1} position="relative">
+          <Box flexGrow={1} overflow="hidden">
+            <Svg source={source} height={thickness} alt={barDetail} />
+          </Box>
+          {tooltip(false)}
         </Box>
       )
     }
@@ -566,14 +588,40 @@ async function drawGauge($: any, e: any, mode: 'band' | 'pane') {
     </Box>
   )
 
+  /**
+   * The side panel's bar: vertical, as tall as the tiles beside it, filling
+   * from the bottom. Drawn as two blocks of color (a faint track, the fill
+   * at its foot) so it stretches with the panel on every surface.
+   */
+  const verticalBar = () => (
+    <Box key="vbar" flexDirection="column" alignSelf="stretch" position="relative" paddingY="xs">
+      <Box
+        flexGrow={1}
+        flexDirection="column"
+        justifyContent="flex-end"
+        width={opts.thickness === 'thick' ? 2 : 1}
+        backgroundColor={SVG_TRACK}
+      >
+        {fillShare > 0 ? <Box height={`${fillShare}%`} backgroundColor={fillColor} /> : null}
+      </Box>
+      {tooltip(true)}
+    </Box>
+  )
+
   if (mode === 'pane') {
+    // The panel sits beside the conversation: the tiles nearest it, the bar
+    // on the outer edge.
     return (
       <Box flexDirection="column" paddingX="sm">
         {controls}
-        <Box flexDirection="column">{shownTiles.map(cell)}</Box>
-        {arr.isOn ? arrangePanel : null}
-        {expanded && !arr.isOn ? details : null}
-        <Box paddingY="xs">{capacityLine('heading')}</Box>
+        <Box gap="sm" alignItems="stretch">
+          <Box flexDirection="column" flexGrow={1} flexShrink={1}>
+            {shownTiles.map(cell)}
+            {arr.isOn ? arrangePanel : null}
+            {expanded && !arr.isOn ? details : null}
+          </Box>
+          {verticalBar()}
+        </Box>
       </Box>
     )
   }
